@@ -1,0 +1,34 @@
+---
+# tasks file for opencloud
+
+- name: Create directory
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ opencloud_uid }}"
+    group: "{{ opencloud_gid }}"
+    mode: "0755"
+  loop:
+    - "{{ opencloud_host_volume }}"
+    - "{{ opencloud_data_volume }}"
+
+- name: Start container
+  become: true
+  community.docker.docker_container:
+    name: opencloud
+    image: "opencloudeu/opencloud:{{ opencloud_version }}"
+    state: started
+    restart_policy: unless-stopped
+    env:
+      IDM_ADMIN_PASSWORD: "{{ opencloud_admin_password }}"
+      OC_INSECURE: "true"
+      OC_LOG_LEVEL: "{{ opencloud_log_level }}"
+      OC_URL: "https://{{ ansible_host }}:{{ opencloud_port }}"
+    volumes:
+      - "{{ opencloud_host_volume }}:/etc/opencloud"
+      - "{{ opencloud_data_volume }}:/var/lib/opencloud"
+    ports:
+      - "{{ opencloud_port }}:9200"
+    entrypoint:
+      - /bin/sh
+    command: ["-c", "opencloud init || true; opencloud server"]

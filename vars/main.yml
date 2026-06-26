@@ -1,0 +1,11 @@
+---
+# vars file for opencloud
+
+opencloud_host_volume: "/opt/opencloud"
+
+opencloud_port: 9200
+
+opencloud_version: 7.2.0
+
+opencloud_uid: 1000
+opencloud_gid: 1000

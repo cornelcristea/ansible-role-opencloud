@@ -1,0 +1,18 @@
+---
+# defaults file for opencloud
+
+# Password for 'admin' user
+# Use an encrypted password in production
+# IMPORTANT: it can be set only on first run
+opencloud_admin_password: admin
+
+# Directory to store data on host machine
+# opencloud_data_volume: /mnt/opencloud
+opencloud_data_volume: "{{ opencloud_host_volume }}/data"
+
+# Host used to generate URL
+opencloud_host: localhost
+
+# Log level
+# Options: 'panic', 'fatal', 'error', 'warn', 'info', 'debug', 'trace'
+opencloud_log_level: info
